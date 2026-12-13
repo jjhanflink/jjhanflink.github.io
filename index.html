@@ -283,54 +283,57 @@
       <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         <!-- 1. TUNDER (INSTANT WEB APP) -->
-        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Web Application</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Full-Stack Web App</span>
               <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Instant Web App
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Dec 2026 • Instant App
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Tunder — Swipe-Based Spotify Playlist Organizer</h3>
-            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Built a zero-backend client-side web app using Spotify Web API OAuth (PKCE) to rapidly sort large music libraries into nested folder and playlist taxonomies via swipe gestures.</li>
-              <li>Implemented real-time source/destination playlist search, genre-based track discovery, and automatic playback teardown on navigation.</li>
-              <li>Engineered and shipped end-to-end on GitHub Pages with instant load performance and zero server cold-starts.</li>
-            </ul>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Built and deployed
+              <a href="https://jjhanflink.github.io/tunder/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-semibold underline decoration-emerald-400/50 hover:decoration-emerald-400">Tunder</a>,
+              a zero-build web application for triaging large Spotify playlists, Liked Songs, and genre searches using Tinder-style swipe gestures and keyboard shortcuts. Engineered serverless browser-only <strong>OAuth 2.0 PKCE</strong> authentication, full-track in-app streaming via the <strong>Spotify Web Playback SDK</strong> (plus an offline Web Audio API demo mode), parallel batch pagination with <strong>429 Retry-After</strong> backoff, a local nested folder engine, multi-destination duplicate detection, universal undo (<code class="text-sky-300">Ctrl+Z</code>), and optional Supabase cross-device sync. Explore the modular codebase on
+              <a href="https://github.com/jjhanflink/tunder" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">GitHub</a>.
+            </p>
             <div class="mt-5 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Spotify Web API</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">JavaScript (ES6+)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">HTML5 / CSS3</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">OAuth 2.0 PKCE</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">GitHub Pages</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Spotify Web API &amp; SDK</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Supabase</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/jjhanflink/tunder" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
-              View Repository ➔
-            </a>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
             <a href="https://jjhanflink.github.io/tunder/" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
-              Launch Live App ↗
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-emerald-500 text-slate-950 px-3.5 py-2 rounded-lg hover:bg-emerald-400 transition">
+              Live Demo ↗
+            </a>
+            <a href="https://github.com/jjhanflink/tunder" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg hover:border-slate-500 transition">
+              GitHub Repo ↗
             </a>
           </div>
         </article>
 
         <!-- 2. HYBRID QUANTUM-CLASSICAL NEURAL NETWORK -->
-        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">Quantum ML</span>
               <span class="text-xs font-mono text-sky-400 flex items-center gap-1.5" title="Hosted on Streamlit Community Cloud; may take ~15s to wake if idle">
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Streamlit Cloud
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Fall 2026 • Streamlit Cloud
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Hybrid Quantum-Classical Neural Network Benchmark</h3>
-            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Interactive benchmarking suite comparing Variational Quantum Neural Networks (VQNNs) against classical PyTorch MLPs across live training metrics and decision boundaries.</li>
-              <li>Configurable quantum circuit depth, qubit counts, PCA dimensionality reduction, and simulated hardware gate noise via Qiskit.</li>
-              <li>Deployed as an interactive web workbench for rapid experimentation with quantum-classical hybrid architectures.</li>
-            </ul>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Built and deployed an interactive
+              <a href="https://hybridquantumclassical.streamlit.app" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">Streamlit benchmarking workbench</a>
+              comparing <strong>Variational Quantum Neural Networks (VQNNs)</strong> against classical <strong>PyTorch MLPs</strong> across live training metrics and decision boundaries. Supports customizable qubit counts, PCA dimensionality reduction, circuit depth, and simulated hardware gate noise via <strong>Qiskit</strong>. View the full training pipeline and architecture on
+              <a href="https://github.com/jjhanflink/Hybrid_Quantum_Classical_Neural_Network" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">GitHub</a>.
+            </p>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Qiskit</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">PyTorch</span>
@@ -338,33 +341,38 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/jjhanflink/Hybrid_Quantum_Classical_Neural_Network" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
-              View Repository ➔
-            </a>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
             <a href="https://hybridquantumclassical.streamlit.app" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
-              Launch Streamlit App ↗
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-sky-500 text-slate-950 px-3.5 py-2 rounded-lg hover:bg-sky-400 transition">
+              Live Streamlit App ↗
+            </a>
+            <a href="https://github.com/jjhanflink/Hybrid_Quantum_Classical_Neural_Network" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg hover:border-slate-500 transition">
+              GitHub Repo ↗
+            </a>
+            <a href="https://github.com/jjhanflink/Hybrid_Quantum_Classical_Neural_Network#readme" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-sky-300 px-2.5 py-2 transition">
+              Docs / README ➔
             </a>
           </div>
         </article>
 
         <!-- 3. INTELLIGENT ATS AUTO-APPLIER WORKFLOW -->
-        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">Browser Automation &amp; AI</span>
               <span class="text-xs font-mono text-sky-400 flex items-center gap-1.5" title="Hosted on Streamlit Community Cloud; may take ~15s to wake if idle">
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Streamlit Cloud
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Oct 2026 • Streamlit Cloud
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Intelligent ATS Auto-Applier Workflow</h3>
-            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Multi-tenant browser automation engine built with Streamlit, Playwright Async API, and a thread-safe SQLite3 queue ledger.</li>
-              <li>Features URL title extraction, automated platform detection (Greenhouse, Lever, Workday), cover letter probing, and a human-in-the-loop manual review gate.</li>
-              <li>Deployed live on Streamlit Community Cloud with persistent headless Debian Chromium execution.</li>
-            </ul>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Engineered a multi-tenant browser automation workbench deployed on
+              <a href="https://jjhanflink-ats.streamlit.app" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">Streamlit Cloud</a>
+              using <strong>Playwright Async API</strong> and a thread-safe <strong>SQLite3</strong> queue ledger. Automates URL title extraction, ATS platform detection (Greenhouse, Lever, Workday), and cover letter probing with persistent headless Debian Chromium execution and a strict human-in-the-loop manual review gate. Inspect the full source code on
+              <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">GitHub</a>.
+            </p>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Playwright Async</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
@@ -372,33 +380,36 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Linux Containers</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
-              View Repository ➔
-            </a>
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
             <a href="https://jjhanflink-ats.streamlit.app" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
-              Launch Streamlit App ↗
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-sky-500 text-slate-950 px-3.5 py-2 rounded-lg hover:bg-sky-400 transition">
+              Live Streamlit App ↗
+            </a>
+            <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg hover:border-slate-500 transition">
+              GitHub Repo ↗
+            </a>
+            <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow#readme" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-sky-300 px-2.5 py-2 transition">
+              Docs / README ➔
             </a>
           </div>
         </article>
 
         <!-- 4. SYNOPSYS SENTAURUS TCAD AIGENT -->
-        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Semiconductor AI</span>
               <span class="text-xs font-mono text-amber-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Local LLM System
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Nov 2026 • Local LLM
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Autonomous Sentaurus TCAD AIgent</h3>
-            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Human-in-the-loop Streamlit and local Ollama (<code class="text-sky-300">llama3.1:8b</code>) agent translating GDSII layouts and natural-language feedback into TCAD process and device simulation parameters.</li>
-              <li>Built a deterministic <code class="text-sky-300">verifier.py</code> physics and syntax validation gate to catch non-physical doping, mesh, or syntax errors before simulation execution.</li>
-              <li>Designed for air-gapped / local semiconductor lab environments where proprietary mask data cannot leave local hardware.</li>
-            </ul>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Human-in-the-loop Streamlit and local <strong>Ollama</strong> (<code class="text-sky-300">llama3.1:8b</code>) agent translating GDSII mask layouts and natural-language feedback into TCAD process and device simulation parameters. Features a deterministic <code class="text-sky-300">verifier.py</code> physics and syntax validation gate to catch non-physical doping, mesh, or syntax errors before execution—built for air-gapped semiconductor lab environments. Browse the architecture on
+              <a href="https://github.com/jjhanflink/Synopsis-Sentaurus_TCAD_AIgent" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-semibold underline decoration-sky-400/50 hover:decoration-sky-400">GitHub</a>.
+            </p>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Python</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Ollama (Llama 3.1)</span>
@@ -406,21 +417,23 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2.5">
             <a href="https://github.com/jjhanflink/Synopsis-Sentaurus_TCAD_AIgent" target="_blank" rel="noopener noreferrer"
-               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
-              View Repository ➔
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-sky-500 text-slate-950 px-3.5 py-2 rounded-lg hover:bg-sky-400 transition">
+              GitHub Repo ↗
             </a>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
-              Runs Locally (Ollama)
-            </span>
+            <a href="https://github.com/jjhanflink/Synopsis-Sentaurus_TCAD_AIgent#readme" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg hover:border-slate-500 transition">
+              Setup &amp; Architecture ↗
+            </a>
+            <span class="text-xs font-mono text-slate-500 ml-auto">Runs Locally</span>
           </div>
         </article>
 
         <!-- 5. ASCEND & VIP FOUNDRY -->
-        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Cleanroom &amp; TCAD</span>
               <span class="text-xs font-mono text-sky-400">Spring 2025 – Present</span>
             </div>
@@ -437,18 +450,18 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Python</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
             <span class="text-xs font-mono text-slate-400">NCSU LEADS / VIP Foundry Lab</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
-              Lab Research
-            </span>
+            <a href="#resume" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg hover:border-sky-500/50 transition">
+              Resume Summary ↓
+            </a>
           </div>
         </article>
 
         <!-- 6. AROS LAB 3D IMAGING RIG -->
-        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">Hardware &amp; Power</span>
               <span class="text-xs font-mono text-sky-400">Summer 2026 – Present</span>
             </div>
@@ -465,18 +478,18 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Precision Soldering</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
             <span class="text-xs font-mono text-slate-400">NCSU Active Robotic Sensing Lab</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
-              Hardware Build
-            </span>
+            <a href="#resume" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-slate-800 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg hover:border-sky-500/50 transition">
+              Resume Summary ↓
+            </a>
           </div>
         </article>
 
         <!-- 7. SENIOR DESIGN PHOTONIC CAVITY -->
-        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">Optics &amp; Computer Vision</span>
               <span class="text-xs font-mono text-sky-400">Fall 2026 – Spring 2027</span>
             </div>
@@ -493,7 +506,7 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">MATLAB / Python</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
             <span class="text-xs font-mono text-slate-400">ECE 484/485 Senior Design</span>
             <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
               In Progress
@@ -502,9 +515,9 @@
         </article>
 
         <!-- 8. VIP SMART WEARABLES EMBEDDED ML -->
-        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between gap-5">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">Embedded Edge ML</span>
               <span class="text-xs font-mono text-sky-400">Fall 2026</span>
             </div>
@@ -521,7 +534,7 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Embedded Sensors</span>
             </div>
           </div>
-          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
             <span class="text-xs font-mono text-slate-400">NCSU VIP Smart Wearables</span>
             <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
               Embedded Hardware
