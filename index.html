@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joshua Hanflink | ECE & Semiconductor Systems Portfolio</title>
-  
+  <title>Joshua Hanflink | ECE &amp; Semiconductor Systems Portfolio</title>
+  <meta name="description" content="Joshua Hanflink — NC State Electrical & Computer Engineering double major bridging semiconductor fabrication, embedded ML, and AI-driven automation." />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
@@ -12,8 +13,13 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-          colors: { slate: { 950: '#070b14' } }
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            slate: { 950: '#070b14' }
+          }
         }
       }
     }
@@ -22,32 +28,33 @@
   <style>
     .bg-wafer-grid {
       background-color: #070b14;
-      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
       background-size: 36px 36px;
     }
-    .glow-card { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-    .glow-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.45); }
-    
-    body.cms-editing [contenteditable="true"] {
-      outline: 1.5px dashed rgba(56, 189, 248, 0.7);
-      outline-offset: 4px;
-      border-radius: 4px;
-      background-color: rgba(56, 189, 248, 0.05);
+    .glow-card {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    body.cms-editing [contenteditable="true"]:focus {
-      outline: 2px solid #38bdf8;
-      background-color: rgba(56, 189, 248, 0.1);
+    .glow-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.45);
     }
-    .cms-control { display: none; }
-    body.cms-editing .cms-control { display: flex; }
+    .filter-btn.active {
+      background-color: rgba(14, 165, 233, 0.18);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #7dd3fc;
+    }
   </style>
 </head>
 
 <body class="bg-wafer-grid text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-slate-950 min-h-screen">
 
   <!-- NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/85 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
         <span class="w-3 h-3 rounded-full bg-sky-400 group-hover:animate-ping"></span>
@@ -55,6 +62,7 @@
           joshua.hanflink<span class="text-sky-400">@ece</span>
         </span>
       </a>
+
       <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-400">
         <a href="#education" class="hover:text-sky-400 transition-colors">Education</a>
         <a href="#experience" class="hover:text-sky-400 transition-colors">Experience</a>
@@ -63,151 +71,178 @@
         <a href="#resume" class="hover:text-sky-400 transition-colors text-sky-400 font-semibold">Resume</a>
         <a href="#leadership" class="hover:text-sky-400 transition-colors">Leadership</a>
       </nav>
-      <div class="flex items-center gap-3">
+
+      <div class="flex items-center gap-2.5">
         <a href="resume.pdf" target="_blank" download="Josh_Hanflink_Resume.pdf"
            class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
-          📄 Resume (PDF)
+          📄 Resume
         </a>
         <a href="https://www.linkedin.com/in/joshua-hanflink" target="_blank" rel="noopener noreferrer"
            class="hidden sm:flex px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 transition items-center gap-2">
           LinkedIn
         </a>
         <a href="https://github.com/jjhanflink" target="_blank" rel="noopener noreferrer"
-           class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 transition flex items-center gap-2">
+           class="hidden sm:flex px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 transition items-center gap-2">
           @jjhanflink
         </a>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                class="lg:hidden px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-6 py-4 space-y-3 text-sm font-mono">
+      <div class="grid grid-cols-2 gap-3 text-slate-300">
+        <a href="#education" class="hover:text-sky-400">Education</a>
+        <a href="#experience" class="hover:text-sky-400">Experience</a>
+        <a href="#projects" class="hover:text-sky-400">Projects</a>
+        <a href="#skills" class="hover:text-sky-400">Skills</a>
+        <a href="#resume" class="text-sky-400">Resume</a>
+        <a href="#leadership" class="hover:text-sky-400">Leadership</a>
+      </div>
+      <div class="pt-3 border-t border-slate-800 flex gap-3">
+        <a href="https://www.linkedin.com/in/joshua-hanflink" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400">LinkedIn ↗</a>
+        <a href="https://github.com/jjhanflink" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-400">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- EDUCATION -->
-  <section id="education" class="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6 overflow-hidden">
+  <!-- HERO & EDUCATION -->
+  <section id="education" class="relative pt-14 pb-20 md:pt-20 md:pb-24 px-6 overflow-hidden">
     <div class="max-w-6xl mx-auto">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-mono mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="cms-editable">North Carolina State University (NCSU)</span>
+        <span>Joshua Hanflink • Raleigh, NC • North Carolina State University</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-        B.S. in <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 cms-editable">Electrical & Computer Engineering</span> (Double Major)
+        Bridging <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400">Semiconductor Hardware</span> &amp; AI-Driven Automation.
       </h1>
 
-      <div class="mt-6 text-lg text-slate-400 max-w-3xl leading-relaxed space-y-2">
-        <p class="cms-editable">
-          <strong class="text-slate-200 font-semibold">Expected Graduation:</strong> Dec 2027 | <strong class="text-slate-200 font-semibold">GPA:</strong> 3.45 | <strong class="text-slate-200 font-semibold">Programs:</strong> University Honors Program | TRIO SSS-STEM Scholar
-        </p>
-        <p class="text-sm border-l-2 border-sky-500 pl-4 mt-4 cms-editable">
-          <strong class="text-slate-200">Relevant Coursework:</strong> Embedded Systems, Complex Digital Systems, Logic Design, Computer Systems Programming, Signals & Circuits, Control Systems, Linear Systems.
+      <p class="mt-5 text-lg sm:text-xl text-slate-300 max-w-3xl leading-relaxed">
+        Electrical &amp; Computer Engineering double major at NC State building cleanroom TCAD workflows, embedded machine learning systems, and full-stack engineering tools.
+      </p>
+
+      <!-- QUICK CTA ROW -->
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a href="#projects"
+           class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-bold text-sm transition shadow-lg shadow-sky-500/20">
+          Explore Projects ↓
+        </a>
+        <a href="#resume"
+           class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-sm transition">
+          View Resume
+        </a>
+        <a href="mailto:jjhanflink@gmail.com"
+           class="px-5 py-2.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 text-slate-300 font-mono text-sm transition">
+          jjhanflink@gmail.com
+        </a>
+      </div>
+
+      <!-- ACADEMIC CREDENTIALS BAR -->
+      <div class="mt-12 p-6 rounded-2xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Education</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">
+              B.S. in Electrical &amp; Computer Engineering (Double Major)
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">Expected Dec 2027</span>
+            <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30">GPA: 3.45</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">University Honors</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">TRIO SSS-STEM</span>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+          <strong class="text-slate-200 font-semibold">Relevant Coursework:</strong>
+          Machine Learning (ECE 411), Embedded System Architectures (ECE 460), Embedded Systems (ECE 306), Data Structures in C/C++ (ECE 309), Senior Design (ECE 484/485), Complex Digital Systems, Signals &amp; Circuits, Control Systems, Linear Systems.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- INTERNSHIPS & WORK -->
+  <!-- INTERNSHIPS & WORK EXPERIENCE -->
   <section id="experience" class="py-16 px-6 border-t border-slate-800/80 bg-slate-950/60">
     <div class="max-w-6xl mx-auto">
-      
-      <!-- INTERNSHIP EXPERIENCE -->
+
+      <!-- INDUSTRY INTERNSHIPS -->
       <div class="mb-14">
-        <div class="flex items-center justify-between mb-8">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Industry Experience</span>
-            <h2 class="text-3xl font-bold text-white mt-1">Internships</h2>
-          </div>
-          <button onclick="addInternshipCard()" class="cms-control px-3.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400 text-sky-300 font-mono text-xs items-center gap-1.5 hover:bg-sky-500/30">
-            ➕ Add Internship
-          </button>
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Industry Experience</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Internships &amp; Co-ops</h2>
         </div>
-        
-        <div id="internships-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="card-item p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card relative">
-            <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-              🗑️ Delete Card
-            </button>
-            <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/30 cms-editable">Aerospace & Defense</span>
-              <span class="text-xs font-mono text-sky-400 cms-editable">Summer 2026</span>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Siemens -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Smart Infrastructure</span>
+              <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Incoming • Summer 2027
+              </span>
             </div>
-            <h3 class="text-xl font-bold text-white cms-editable">Northrop Grumman</h3>
-            <h4 class="text-sm font-semibold text-slate-300 mt-1 cms-editable">Virtual Engineering Intern</h4>
-            <ul class="bullet-list mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Completed comprehensive training in Process Readiness Reviews (PRR), die drawing evaluation, and 8D root-cause problem-solving methodologies.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Studied advanced semiconductor packaging materials, thermal-mechanical stress tolerances, and quality gates for mission-critical hardware.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
+            <h3 class="text-xl font-bold text-white">Siemens Smart Infrastructure</h3>
+            <h4 class="text-sm font-semibold text-slate-300 mt-1">Application Engineering Co-op • Wendell, NC</h4>
+            <ul class="mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Selected for an industrial Application Engineering Co-op supporting power distribution systems, electrical controls, and customer-facing engineering solutions.</li>
+              <li>Applying ECE fundamentals in low/medium-voltage power systems, schematic interpretation, and cross-functional technical design.</li>
             </ul>
-            <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">
-              + Add Bullet
-            </button>
+          </div>
+
+          <!-- Northrop Grumman -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/30">Aerospace &amp; Defense</span>
+              <span class="text-xs font-mono text-sky-400">Summer 2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Northrop Grumman</h3>
+            <h4 class="text-sm font-semibold text-slate-300 mt-1">Virtual Engineering Intern</h4>
+            <ul class="mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Completed comprehensive training in Process Readiness Reviews (PRR), Change Control Boards (CCB), die drawing evaluation, and 8D root-cause problem solving.</li>
+              <li>Studied advanced semiconductor packaging workflows—including lithography, PVD, gang ball placement, plating, wet etch, and dicing—for mission-critical hardware.</li>
+            </ul>
           </div>
         </div>
       </div>
 
       <!-- WORK EXPERIENCE -->
       <div>
-        <div class="flex items-center justify-between mb-8">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Professional Roles</span>
-            <h2 class="text-3xl font-bold text-white mt-1">Work Experience</h2>
-          </div>
-          <button onclick="addWorkCard()" class="cms-control px-3.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400 text-sky-300 font-mono text-xs items-center gap-1.5 hover:bg-sky-500/30">
-            ➕ Add Work Role
-          </button>
+        <div class="mb-8">
+          <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Professional Roles</span>
+          <h2 class="text-3xl font-bold text-white mt-1">Work Experience</h2>
         </div>
-        
-        <div id="work-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="card-item p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card relative">
-            <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-              🗑️ Delete Card
-            </button>
-            <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 cms-editable">Higher Education</span>
-              <span class="text-xs font-mono text-sky-400 cms-editable">Aug. 2024 - Present</span>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- NCSU -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">Higher Education</span>
+              <span class="text-xs font-mono text-sky-400">Aug. 2024 – Present</span>
             </div>
-            <h3 class="text-xl font-bold text-white cms-editable">NCSU College of Engineering</h3>
-            <h4 class="text-sm font-semibold text-slate-300 mt-1 cms-editable">Engineering Ambassador & START Mentor</h4>
-            <ul class="bullet-list mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Host technical panels and lead departmental campus tours for cohorts of 50+ prospective engineering students and families.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Mentor first-year electrical and computer engineering students on degree planning, lab courses, and undergraduate research opportunities.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
+            <h3 class="text-xl font-bold text-white">NCSU College of Engineering</h3>
+            <h4 class="text-sm font-semibold text-slate-300 mt-1">Engineering Ambassador &amp; START Mentor</h4>
+            <ul class="mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Host technical panels and lead departmental campus tours for cohorts of 50+ prospective engineering students and families.</li>
+              <li>Mentor first-year electrical and computer engineering students on degree planning, lab courses, and undergraduate research opportunities.</li>
             </ul>
-            <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">
-              + Add Bullet
-            </button>
           </div>
 
-          <div class="card-item p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card relative">
-            <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-              🗑️ Delete Card
-            </button>
-            <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 cms-editable">Healthcare & Support</span>
-              <span class="text-xs font-mono text-sky-400 cms-editable">2026 - Present</span>
+          <!-- Autism Society -->
+          <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Healthcare &amp; Support</span>
+              <span class="text-xs font-mono text-sky-400">May 2024 – Present</span>
             </div>
-            <h3 class="text-xl font-bold text-white cms-editable">Autism Society of North Carolina</h3>
-            <h4 class="text-sm font-semibold text-slate-300 mt-1 cms-editable">Direct Support Professional</h4>
-            <ul class="bullet-list mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Implement individualized behavioral intervention plans and provide structured one-on-one life skills coaching.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Facilitate developmental milestones while ensuring safe, engaging, and supportive environments for individuals on the autism spectrum.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
+            <h3 class="text-xl font-bold text-white">Autism Society of North Carolina</h3>
+            <h4 class="text-sm font-semibold text-slate-300 mt-1">Direct Support Professional • Greensboro, NC</h4>
+            <ul class="mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Implement individualized behavioral intervention plans and provide structured one-on-one life skills coaching.</li>
+              <li>Facilitate developmental milestones while ensuring safe, engaging, and supportive environments for individuals on the autism spectrum.</li>
             </ul>
-            <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">
-              + Add Bullet
-            </button>
           </div>
         </div>
       </div>
@@ -215,52 +250,121 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- PROJECTS & RESEARCH -->
   <section id="projects" class="py-16 px-6 border-t border-slate-800/80 bg-slate-950/50">
     <div class="max-w-6xl mx-auto">
-      <div class="flex items-center justify-between mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Engineering Portfolio</span>
-          <h2 class="text-3xl font-bold text-white mt-1">Research & Project Experience</h2>
+          <h2 class="text-3xl font-bold text-white mt-1">Research &amp; Project Experience</h2>
+          <p class="text-sm text-slate-400 mt-2 max-w-2xl">
+            Interactive web applications, semiconductor TCAD automation tools, and laboratory hardware systems.
+            <span class="text-slate-500 block sm:inline sm:ml-1">(Note: Hosted Streamlit apps may take ~15s to wake if idle.)</span>
+          </p>
         </div>
-        <button onclick="addProjectCard()" class="cms-control px-3.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400 text-sky-300 font-mono text-xs items-center gap-1.5 hover:bg-sky-500/30">
-          ➕ Add Project Card
-        </button>
+
+        <!-- FILTER TABS -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          <button onclick="filterProjects('all', this)" class="filter-btn active px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 text-xs font-mono text-slate-300 hover:border-sky-500/50 transition">
+            All (8)
+          </button>
+          <button onclick="filterProjects('web-ai', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 text-xs font-mono text-slate-300 hover:border-sky-500/50 transition">
+            Live Apps &amp; AI
+          </button>
+          <button onclick="filterProjects('semi', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 text-xs font-mono text-slate-300 hover:border-sky-500/50 transition">
+            Semiconductor &amp; TCAD
+          </button>
+          <button onclick="filterProjects('hardware', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/80 text-xs font-mono text-slate-300 hover:border-sky-500/50 transition">
+            Hardware &amp; Embedded
+          </button>
+        </div>
       </div>
 
       <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <article class="card-item project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between relative">
-          <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-            🗑️ Delete Card
-          </button>
+
+        <!-- 1. TUNDER (INSTANT WEB APP) -->
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 cms-editable">Browser Automation & AI</span>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Web Application</span>
               <span class="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud Deployed
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Instant Web App
               </span>
             </div>
-            
-            <h3 class="text-xl font-bold text-white cms-editable">Intelligent ATS Auto-Applier Workflow</h3>
-            
-            <ul class="bullet-list mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Multi-tenant browser automation engine built with Streamlit, Playwright Async API, and a thread-safe SQLite queue ledger.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Features URL title extraction, automated platform detection (Greenhouse, Lever, Workday), cover letter probing, and a human-in-the-loop manual review gate.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Deployed live on Streamlit Community Cloud with persistent headless Debian Chromium execution.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
+            <h3 class="text-xl font-bold text-white">Tunder — Swipe-Based Spotify Playlist Organizer</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Built a zero-backend client-side web app using Spotify Web API OAuth (PKCE) to rapidly sort large music libraries into nested folder and playlist taxonomies via swipe gestures.</li>
+              <li>Implemented real-time source/destination playlist search, genre-based track discovery, and automatic playback teardown on navigation.</li>
+              <li>Engineered and shipped end-to-end on GitHub Pages with instant load performance and zero server cold-starts.</li>
             </ul>
-            <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">
-              + Add Bullet
-            </button>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Spotify Web API</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">OAuth 2.0 PKCE</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">GitHub Pages</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <a href="https://github.com/jjhanflink/tunder" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
+              View Repository ➔
+            </a>
+            <a href="https://jjhanflink.github.io/tunder/" target="_blank" rel="noopener noreferrer"
+               class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
+              Launch Live App ↗
+            </a>
+          </div>
+        </article>
 
+        <!-- 2. HYBRID QUANTUM-CLASSICAL NEURAL NETWORK -->
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">Quantum ML</span>
+              <span class="text-xs font-mono text-sky-400 flex items-center gap-1.5" title="Hosted on Streamlit Community Cloud; may take ~15s to wake if idle">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Streamlit Cloud
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Hybrid Quantum-Classical Neural Network Benchmark</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Interactive benchmarking suite comparing Variational Quantum Neural Networks (VQNNs) against classical PyTorch MLPs across live training metrics and decision boundaries.</li>
+              <li>Configurable quantum circuit depth, qubit counts, PCA dimensionality reduction, and simulated hardware gate noise via Qiskit.</li>
+              <li>Deployed as an interactive web workbench for rapid experimentation with quantum-classical hybrid architectures.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Qiskit</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">scikit-learn</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <a href="https://github.com/jjhanflink/Hybrid_Quantum_Classical_Neural_Network" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
+              View Repository ➔
+            </a>
+            <a href="https://hybridquantumclassical.streamlit.app" target="_blank" rel="noopener noreferrer"
+               class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
+              Launch Streamlit App ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. INTELLIGENT ATS AUTO-APPLIER WORKFLOW -->
+        <article data-category="web-ai" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">Browser Automation &amp; AI</span>
+              <span class="text-xs font-mono text-sky-400 flex items-center gap-1.5" title="Hosted on Streamlit Community Cloud; may take ~15s to wake if idle">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span> Streamlit Cloud
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Intelligent ATS Auto-Applier Workflow</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Multi-tenant browser automation engine built with Streamlit, Playwright Async API, and a thread-safe SQLite3 queue ledger.</li>
+              <li>Features URL title extraction, automated platform detection (Greenhouse, Lever, Workday), cover letter probing, and a human-in-the-loop manual review gate.</li>
+              <li>Deployed live on Streamlit Community Cloud with persistent headless Debian Chromium execution.</li>
+            </ul>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Playwright Async</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
@@ -268,7 +372,6 @@
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Linux Containers</span>
             </div>
           </div>
-          
           <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
             <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer"
                class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
@@ -276,36 +379,156 @@
             </a>
             <a href="https://jjhanflink-ats.streamlit.app" target="_blank" rel="noopener noreferrer"
                class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-semibold text-xs transition flex items-center gap-1.5">
-              Launch Live App ↗
+              Launch Streamlit App ↗
             </a>
           </div>
         </article>
 
-        <article class="card-item project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between relative">
-          <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-            🗑️ Delete Card
-          </button>
+        <!-- 4. SYNOPSYS SENTAURUS TCAD AIGENT -->
+        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 cms-editable">Semiconductor Automation</span>
-              <span class="text-xs font-mono text-sky-400 cms-editable">Summer 2025</span>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Semiconductor AI</span>
+              <span class="text-xs font-mono text-amber-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span> Local LLM System
+              </span>
             </div>
-            <h3 class="text-xl font-bold text-white cms-editable">ASCEND Summer Research - Semiconductor Automation</h3>
-            <ul class="bullet-list mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Engineered a standalone Python/Streamlit web application automating the conversion of KLayout GDSII photolithography mask files into executable Silvaco TCAD decks.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
-              <li class="bullet-item relative group">
-                <span class="cms-editable">Automated oxidation, lithography, etch, and metal deposition process steps using Victory Process simulation scripts with custom UI parameters.</span>
-                <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-              </li>
+            <h3 class="text-xl font-bold text-white">Autonomous Sentaurus TCAD AIgent</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Human-in-the-loop Streamlit and local Ollama (<code class="text-sky-300">llama3.1:8b</code>) agent translating GDSII layouts and natural-language feedback into TCAD process and device simulation parameters.</li>
+              <li>Built a deterministic <code class="text-sky-300">verifier.py</code> physics and syntax validation gate to catch non-physical doping, mesh, or syntax errors before simulation execution.</li>
+              <li>Designed for air-gapped / local semiconductor lab environments where proprietary mask data cannot leave local hardware.</li>
             </ul>
-            <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">
-              + Add Bullet
-            </button>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Ollama (Llama 3.1)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">GDSII / TCAD</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Streamlit</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <a href="https://github.com/jjhanflink/Synopsis-Sentaurus_TCAD_AIgent" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5">
+              View Repository ➔
+            </a>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
+              Runs Locally (Ollama)
+            </span>
           </div>
         </article>
+
+        <!-- 5. ASCEND & VIP FOUNDRY -->
+        <article data-category="semi" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Cleanroom &amp; TCAD</span>
+              <span class="text-xs font-mono text-sky-400">Spring 2025 – Present</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">ASCEND Research &amp; VIP Foundry — TCAD Automation</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Engineered a standalone Python/Streamlit application automating the conversion of KLayout GDSII photolithography mask files into executable Silvaco TCAD (Victory Process) scripts.</li>
+              <li>Automated oxidation, photolithography, etch, and metal deposition process modeling with custom UI parameter controls during the 10-week Summer 2025 ASCEND Fellowship.</li>
+              <li>Operated Class-100 cleanroom equipment (spin coaters, Karl Suss MA6 aligners, CHA Mark 40 evaporators) and performed probe station device characterization.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">KLayout (GDSII)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Silvaco TCAD</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Class-100 Cleanroom</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Python</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">NCSU LEADS / VIP Foundry Lab</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
+              Lab Research
+            </span>
+          </div>
+        </article>
+
+        <!-- 6. AROS LAB 3D IMAGING RIG -->
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">Hardware &amp; Power</span>
+              <span class="text-xs font-mono text-sky-400">Summer 2026 – Present</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">ARoS Lab — 3D Multi-Angle Hardware Imaging Rig</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Architected electrical schematics and a 24V power distribution network using high-efficiency DC-DC buck converters for a multi-angle optical imaging and illumination array.</li>
+              <li>Hand-soldered 6 custom multi-layer perfboard interfaces and ran rigorous continuity, isolation, and short-circuit verification prior to full rig integration.</li>
+              <li>Executed active-load thermal and voltage stress testing to ensure continuous reliability while generating machine learning datasets in NC State’s Active Robotic Sensing Lab.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">24V Power Systems</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">DC-DC Buck</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Hardware Diagnostics</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Precision Soldering</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">NCSU Active Robotic Sensing Lab</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
+              Hardware Build
+            </span>
+          </div>
+        </article>
+
+        <!-- 7. SENIOR DESIGN PHOTONIC CAVITY -->
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-300 border border-purple-500/30">Optics &amp; Computer Vision</span>
+              <span class="text-xs font-mono text-sky-400">Fall 2026 – Spring 2027</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Automated Photonic Quantum Cavity Characterization</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Engineering an automated optical characterization pipeline for ECE 484/485 Senior Design combining microscopy imaging with Attocube precision translation stage control.</li>
+              <li>Developing a ResNet-18 computer vision classification pipeline to detect and evaluate photonic quantum cavity structures automatically.</li>
+              <li>Integrating hardware control software and image acquisition triggers to replace manual laboratory alignment workflows.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">PyTorch (ResNet-18)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Attocube Stages</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Optical Microscopy</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">MATLAB / Python</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">ECE 484/485 Senior Design</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
+              In Progress
+            </span>
+          </div>
+        </article>
+
+        <!-- 8. VIP SMART WEARABLES EMBEDDED ML -->
+        <article data-category="hardware" class="project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">Embedded Edge ML</span>
+              <span class="text-xs font-mono text-sky-400">Fall 2026</span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Smart Wearables — On-Sensor ML Activity Classifier</h3>
+            <ul class="mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
+              <li>Trained and deployed a real-time 3-state activity recognition decision-tree classifier (Stationary, Motion, Orientation) directly onto an STMicroelectronics STEVAL-MKBOXPRO.</li>
+              <li>Configured on-sensor inference inside the ultra-low-power <code class="text-sky-300">LSM6DSV16X</code> Machine Learning Core (MLC) using ST AIoT Craft without waking the main MCU.</li>
+              <li>Validated live sensor classification latency and accuracy across physical test regimes for NCSU’s VIP Smart Wearables team.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">LSM6DSV16X MLC</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">ST AIoT Craft</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Edge ML</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-xs font-mono text-slate-300">Embedded Sensors</span>
+            </div>
+          </div>
+          <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-400">NCSU VIP Smart Wearables</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-400 font-mono text-xs">
+              Embedded Hardware
+            </span>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -318,23 +541,23 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800">
-          <h4 class="text-sm font-mono uppercase text-sky-400 font-semibold mb-4 cms-editable">Languages & Software</h4>
-          <p class="text-sm text-slate-300 leading-loose cms-editable">
-            C/C++, Python, MATLAB, Streamlit, Playwright Async, Git, Linux/Bash, KLayout (GDSII), Silvaco TCAD, KiCad EDA, SolidWorks.
+          <h4 class="text-sm font-mono uppercase text-sky-400 font-semibold mb-4">Languages, AI &amp; Software</h4>
+          <p class="text-sm text-slate-300 leading-loose">
+            Python (PyTorch, scikit-learn, NumPy, pandas, Qiskit), C/C++, MATLAB, JavaScript, Streamlit, Playwright Async, Ollama (Local LLMs), SQLite3, Git, Linux/Bash, KLayout (GDSII), Silvaco TCAD, KiCad EDA, SolidWorks.
           </p>
         </div>
 
         <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800">
-          <h4 class="text-sm font-mono uppercase text-cyan-400 font-semibold mb-4 cms-editable">Hardware & Systems</h4>
-          <p class="text-sm text-slate-300 leading-loose cms-editable">
-            PCB Design & Layout, Circuit Schematic Analysis, Multimeter & Oscilloscope Diagnostics, Embedded Linux, Raspberry Pi 5, TI MSP430, SPI/I2C/UART Protocols, Precision Soldering, DC-DC Power Conversion, High-Voltage Testing.
+          <h4 class="text-sm font-mono uppercase text-cyan-400 font-semibold mb-4">Hardware &amp; Embedded Systems</h4>
+          <p class="text-sm text-slate-300 leading-loose">
+            PCB Design &amp; Layout, Circuit Schematic Analysis, Oscilloscope &amp; Spectrum Analyzer Diagnostics, Embedded Linux, Raspberry Pi 5, TI MSP430, NXP KL25Z, STEVAL-MKBOXPRO (LSM6DSV16X MLC), SPI/I2C/UART, Precision Soldering, DC-DC Power Conversion, High-Voltage Testing.
           </p>
         </div>
 
         <div class="p-6 rounded-xl bg-slate-900/80 border border-slate-800">
-          <h4 class="text-sm font-mono uppercase text-purple-400 font-semibold mb-4 cms-editable">Semiconductor & Fabrication</h4>
-          <p class="text-sm text-slate-300 leading-loose cms-editable">
-            Class-100 Cleanroom, Mask Design (GDSII), Victory Process Simulation, Spin-Coating, E-Beam Evaporation, Karl Suss MA6 Aligner, Probe Station Characterization, 8D Problem Solving, PRRs.
+          <h4 class="text-sm font-mono uppercase text-purple-400 font-semibold mb-4">Semiconductor &amp; Fabrication</h4>
+          <p class="text-sm text-slate-300 leading-loose">
+            Class-100 Cleanroom, Photolithography Mask Design (GDSII), Victory Process TCAD Simulation, Spin-Coating, E-Beam Evaporation (CHA Mark 40), Karl Suss MA6 Aligner, Probe Station Characterization, 8D Problem Solving, PRRs, CCBs.
           </p>
         </div>
       </div>
@@ -347,10 +570,10 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Official Credentials</span>
-          <h2 class="text-3xl font-bold text-white mt-1">Curriculum Vitae & Resume</h2>
+          <h2 class="text-3xl font-bold text-white mt-1">Curriculum Vitae &amp; Resume</h2>
           <p class="text-sm text-slate-400 mt-2">Comprehensive summary of academic standing, cleanroom research, and industrial automation experience.</p>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-4">
           <a href="resume.pdf" target="_blank" download="Josh_Hanflink_Resume.pdf"
              class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-mono font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-sky-500/20">
             ⬇️ Download Full PDF
@@ -367,7 +590,7 @@
           <span class="text-xs font-mono text-slate-400 flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> resume.pdf (Interactive Embedded Preview)
           </span>
-          <span class="text-xs font-mono text-slate-500">Updated for 2026 Application Cycles</span>
+          <span class="text-xs font-mono text-slate-500">Updated for 2027 Application Cycles</span>
         </div>
         <div class="relative w-full h-[680px] bg-slate-950">
           <object data="resume.pdf" type="application/pdf" class="w-full h-full">
@@ -385,37 +608,43 @@
     </div>
   </section>
 
-  <!-- LEADERSHIP -->
+  <!-- LEADERSHIP & HONORS -->
   <section id="leadership" class="py-16 px-6 border-t border-slate-800/80">
     <div class="max-w-6xl mx-auto">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Campus Impact</span>
-          <h2 class="text-2xl font-bold text-white mt-1 mb-6">Leadership & Involvement</h2>
+          <h2 class="text-2xl font-bold text-white mt-1 mb-6">Leadership &amp; Involvement</h2>
           <div class="space-y-4">
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
-              <h3 class="font-bold text-white cms-editable">Lambda Theta Phi Latin Fraternity, Inc.</h3>
-              <h4 class="text-sm font-semibold text-slate-300 cms-editable">Recruitment, Scholarship & Social Chair</h4>
-              <p class="text-sm text-slate-400 mt-2 cms-editable">Directed recruitment drives, philanthropy outreach, and cross-functional campus events to enhance fraternity engagement. (Apr. 2025 - Present)</p>
+              <h3 class="font-bold text-white">Lambda Theta Phi Latin Fraternity, Inc.</h3>
+              <h4 class="text-sm font-semibold text-slate-300">Recruitment, Scholarship &amp; Social Chair</h4>
+              <p class="text-sm text-slate-400 mt-2">Directed recruitment drives, philanthropy outreach (including Latino Run 2027 logistics &amp; sponsorships), and cross-functional campus events. (Apr. 2025 – Present)</p>
             </div>
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
-              <h3 class="font-bold text-white cms-editable">Society of Hispanic Professional Engineers (SHPE)</h3>
-              <p class="text-sm text-slate-400 mt-1 cms-editable">Active Member | Fall 2023 - Present</p>
+              <h3 class="font-bold text-white">Society of Hispanic Professional Engineers (SHPE)</h3>
+              <p class="text-sm text-slate-400 mt-1">Active Member | Fall 2023 – Present</p>
             </div>
           </div>
         </div>
 
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Recognition</span>
-          <h2 class="text-2xl font-bold text-white mt-1 mb-6">Honors & Certificates</h2>
-          <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 space-y-4">
-            <ul class="text-sm text-slate-300 space-y-3 list-disc list-inside">
-              <li class="cms-editable">Hispanic Scholarship Fund Scholar (2023-2025)</li>
-              <li class="cms-editable">Congressional Award (Gold Medal & STEM Star)</li>
-              <li class="cms-editable">Duke of Edinburgh Award USA (Gold)</li>
-              <li class="cms-editable">Eagle Scout Rank</li>
-              <li class="cms-editable">Presidential Volunteer Service Award (Gold)</li>
+          <h2 class="text-2xl font-bold text-white mt-1 mb-6">Honors &amp; Certificates</h2>
+          <div class="p-6 rounded-xl bg-slate-900/60 border border-slate-800 space-y-5">
+            <ul class="text-sm text-slate-300 space-y-2.5 list-disc list-inside">
+              <li>Hispanic Scholarship Fund Scholar (2023–2025)</li>
+              <li>Congressional Award (Gold Medal &amp; STEM Star)</li>
+              <li>Duke of Edinburgh Award USA (Gold)</li>
+              <li>Eagle Scout Rank</li>
+              <li>Presidential Volunteer Service Award (Gold)</li>
             </ul>
+            <div class="pt-4 border-t border-slate-800">
+              <p class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">Certificates</p>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Google AI Professional Certificate • Leadership Development Program • Rising Leaders Program • Thriving in Interdisciplinary Teams (Shelton Leadership Center)
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -425,7 +654,7 @@
   <!-- FOOTER -->
   <footer class="py-12 px-6 border-t border-slate-800/80 bg-slate-950 text-center">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
-      <div>© 2026 Joshua Jason Hanflink • North Carolina State University (ECE)</div>
+      <div>© 2026–2027 Joshua Jason Hanflink • North Carolina State University (ECE)</div>
       <div class="flex items-center justify-center gap-6">
         <a href="https://github.com/jjhanflink" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">GitHub Profile</a>
         <a href="https://www.linkedin.com/in/joshua-hanflink" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">LinkedIn</a>
@@ -434,257 +663,29 @@
     </div>
   </footer>
 
-  <!-- FLOATING EDIT BUTTON -->
-  <button id="cms-toggle-btn" onclick="toggleEditMode()"
-          class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-sky-500/50 text-sky-400 shadow-xl shadow-sky-500/10 font-mono text-xs flex items-center gap-2 backdrop-blur-md transition-all">
-    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-    <span id="cms-toggle-text">✏️ Edit Mode</span>
-  </button>
-
-  <!-- FLOATING TOOLBAR -->
-  <div id="cms-toolbar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-sky-400/40 shadow-2xl shadow-sky-500/20 backdrop-blur-lg flex items-center gap-4 text-xs font-mono">
-    <span class="text-sky-400 font-semibold flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-      Editor Active: Click text to edit, use ➕ to add items
-    </span>
-    <div class="h-4 w-px bg-slate-700"></div>
-    <button onclick="promptGithubToken()" class="text-slate-300 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition">
-      🔑 <span id="cms-token-label">Set GitHub Token</span>
-    </button>
-    <button onclick="publishDirectlyToGithub()" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition flex items-center gap-1.5 shadow-md shadow-sky-500/20">
-      🚀 Publish to GitHub
-    </button>
-    <button onclick="toggleEditMode(false)" class="text-slate-400 hover:text-rose-400 px-2 py-1 transition">
-      ✕ Exit
-    </button>
-  </div>
-
+  <!-- LIGHTWEIGHT INTERACTIVITY (MOBILE NAV + PROJECT FILTER) -->
   <script>
-    let isEditing = false;
-    const REPO_OWNER = 'jjhanflink';
-    const REPO_NAME = 'jjhanflink.github.io';
-    const FILE_PATH = 'index.html';
-
-    function checkExistingToken() {
-      const token = localStorage.getItem('jjh_gh_pat');
-      const label = document.getElementById('cms-token-label');
-      if (token && label) {
-        label.innerText = 'Token Saved (Ready)';
-        label.parentElement.classList.add('text-emerald-400');
-      }
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
     }
 
-    function promptGithubToken() {
-      const existing = localStorage.getItem('jjh_gh_pat') || '';
-      const token = prompt(
-        "Enter your GitHub Personal Access Token (PAT) with 'repo' or 'contents:write' permissions.\n\n" +
-        "This token is saved strictly in your private local browser to commit updates directly to GitHub:",
-        existing
-      );
-      if (token !== null) {
-        if (token.trim()) {
-          localStorage.setItem('jjh_gh_pat', token.trim());
-          alert("GitHub Token saved securely in your browser!");
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
         } else {
-          localStorage.removeItem('jjh_gh_pat');
-          alert("Token cleared.");
+          card.style.display = 'none';
         }
-        checkExistingToken();
-      }
+      });
     }
-
-    function toggleEditMode(forceState) {
-      isEditing = forceState !== undefined ? forceState : !isEditing;
-      const body = document.body;
-      const toolbar = document.getElementById('cms-toolbar');
-      const toggleText = document.getElementById('cms-toggle-text');
-      const editableElements = document.querySelectorAll('.cms-editable');
-
-      if (isEditing) {
-        body.classList.add('cms-editing');
-        toolbar.classList.remove('hidden');
-        toggleText.innerText = '👁️ View Live';
-        editableElements.forEach(el => el.setAttribute('contenteditable', 'true'));
-        checkExistingToken();
-      } else {
-        body.classList.remove('cms-editing');
-        toolbar.classList.add('hidden');
-        toggleText.innerText = '✏️ Edit Mode';
-        editableElements.forEach(el => el.removeAttribute('contenteditable'));
-      }
-    }
-
-    function addBullet(button) {
-      const ul = button.previousElementSibling;
-      const li = document.createElement('li');
-      li.className = 'bullet-item relative group';
-      li.innerHTML = `
-        <span class="cms-editable" contenteditable="true">New accomplishment or engineering responsibility...</span>
-        <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-      `;
-      ul.appendChild(li);
-    }
-
-    function deleteBullet(button) {
-      const li = button.closest('li');
-      if (li) li.remove();
-    }
-
-    function deleteCard(button) {
-      if (confirm('Delete this card?')) {
-        const card = button.closest('.card-item');
-        if (card) card.remove();
-      }
-    }
-
-    function addProjectCard() {
-      const container = document.getElementById('projects-container');
-      const card = document.createElement('article');
-      card.className = 'card-item project-card glow-card rounded-2xl bg-slate-900/80 border border-slate-800 p-7 flex flex-col justify-between relative';
-      card.innerHTML = `
-        <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-          🗑️ Delete Card
-        </button>
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-            <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/30 cms-editable" contenteditable="true">Category</span>
-            <span class="text-xs font-mono text-sky-400 cms-editable" contenteditable="true">Term / Year</span>
-          </div>
-          <h3 class="text-xl font-bold text-white cms-editable" contenteditable="true">New Project Title</h3>
-          <ul class="bullet-list mt-3 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-            <li class="bullet-item relative group">
-              <span class="cms-editable" contenteditable="true">Technical system architecture and validation...</span>
-              <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-            </li>
-          </ul>
-          <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">+ Add Bullet</button>
-        </div>
-        <div class="mt-7 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-          <a href="#" class="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5 cms-editable" contenteditable="true">View Repository ➔</a>
-        </div>
-      `;
-      container.appendChild(card);
-    }
-
-    function addInternshipCard() {
-      const container = document.getElementById('internships-container');
-      const card = document.createElement('div');
-      card.className = 'card-item p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card relative';
-      card.innerHTML = `
-        <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-          🗑️ Delete Card
-        </button>
-        <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-          <span class="px-3 py-1 rounded-full text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/30 cms-editable" contenteditable="true">Field</span>
-          <span class="text-xs font-mono text-sky-400 cms-editable" contenteditable="true">Timeline</span>
-        </div>
-        <h3 class="text-xl font-bold text-white cms-editable" contenteditable="true">Company Name</h3>
-        <h4 class="text-sm font-semibold text-slate-300 mt-1 cms-editable" contenteditable="true">Role Title</h4>
-        <ul class="bullet-list mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-          <li class="bullet-item relative group">
-            <span class="cms-editable" contenteditable="true">Key engineering responsibility...</span>
-            <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-          </li>
-        </ul>
-        <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">+ Add Bullet</button>
-      `;
-      container.appendChild(card);
-    }
-
-    function addWorkCard() {
-      const container = document.getElementById('work-container');
-      const card = document.createElement('div');
-      card.className = 'card-item p-6 rounded-xl bg-slate-900/80 border border-slate-800 glow-card relative';
-      card.innerHTML = `
-        <button onclick="deleteCard(this)" class="cms-control absolute top-3 right-3 text-rose-400 hover:text-rose-300 text-xs font-mono px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30">
-          🗑️ Delete Card
-        </button>
-        <div class="flex items-center justify-between gap-2 mb-4 pr-24">
-          <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 cms-editable" contenteditable="true">Domain</span>
-          <span class="text-xs font-mono text-sky-400 cms-editable" contenteditable="true">Dates</span>
-        </div>
-        <h3 class="text-xl font-bold text-white cms-editable" contenteditable="true">Organization</h3>
-        <h4 class="text-sm font-semibold text-slate-300 mt-1 cms-editable" contenteditable="true">Role Title</h4>
-        <ul class="bullet-list mt-4 text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-2">
-          <li class="bullet-item relative group">
-            <span class="cms-editable" contenteditable="true">Leadership responsibility...</span>
-            <button onclick="deleteBullet(this)" class="cms-control ml-2 text-rose-400 text-xs">[×]</button>
-          </li>
-        </ul>
-        <button onclick="addBullet(this)" class="cms-control mt-3 text-xs font-mono text-sky-400 hover:underline">+ Add Bullet</button>
-      `;
-      container.appendChild(card);
-    }
-
-    async function publishDirectlyToGithub() {
-      const token = localStorage.getItem('jjh_gh_pat');
-      if (!token) {
-        promptGithubToken();
-        if (!localStorage.getItem('jjh_gh_pat')) return;
-      }
-
-      const activeToken = localStorage.getItem('jjh_gh_pat');
-      const btn = event.target;
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '⏳ Committing...';
-      btn.disabled = true;
-
-      try {
-        const getUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
-        const getRes = await fetch(getUrl, {
-          headers: {
-            'Authorization': `token ${activeToken}`,
-            'Accept': 'application/vnd.github.v3+json'
-          }
-        });
-
-        if (!getRes.ok) throw new Error(`GitHub API error (${getRes.status}). Check token permissions.`);
-        const fileData = await getRes.json();
-        const currentSha = fileData.sha;
-
-        const clone = document.documentElement.cloneNode(true);
-        clone.querySelector('body').classList.remove('cms-editing');
-        clone.querySelectorAll('.cms-editable').forEach(el => el.removeAttribute('contenteditable'));
-        const cloneToolbar = clone.querySelector('#cms-toolbar');
-        if (cloneToolbar) cloneToolbar.classList.add('hidden');
-        const cloneToggleText = clone.querySelector('#cms-toggle-text');
-        if (cloneToggleText) cloneToggleText.innerText = '✏️ Edit Mode';
-
-        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const encodedContent = btoa(unescape(encodeURIComponent(fullHtml)));
-
-        const putRes = await fetch(getUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `token ${activeToken}`,
-            'Content-Type': 'application/json',
-            'Accept': 'application/vnd.github.v3+json'
-          },
-          body: JSON.stringify({
-            message: `Feat: Update portfolio content via Live In-Browser Editor [${new Date().toISOString()}]`,
-            content: encodedContent,
-            sha: currentSha
-          })
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json();
-          throw new Error(errData.message || 'GitHub commit failed');
-        }
-
-        alert('✅ Changes successfully committed to GitHub!\n\nGitHub Pages will deploy your updates live at jjhanflink.github.io in ~30 seconds.');
-        toggleEditMode(false);
-      } catch (err) {
-        console.error(err);
-        alert('❌ Error publishing to GitHub:\n' + err.message);
-      } finally {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', checkExistingToken);
   </script>
-
 </body>
 </html>
