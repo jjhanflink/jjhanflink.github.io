@@ -412,15 +412,15 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-red-600/15 text-red-300 border border-red-500/35">Browser Automation &amp; AI</span>
-              <span class="text-xs font-mono text-red-400 flex items-center gap-1.5" title="Hosted on Streamlit Community Cloud; may take ~15s to wake if idle">
-                <span class="w-2 h-2 rounded-full bg-red-400"></span> Oct 2026 • Streamlit Cloud
+              <span class="text-xs font-mono text-neutral-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-neutral-500"></span> Oct 2026 • Private Repo
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Intelligent ATS Auto-Applier Workflow</h3>
             <ul class="mt-3 text-sm text-neutral-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Engineered a monolithic <code class="text-red-300">app.py</code> browser automation engine deployed on <a href="https://jjhanflink-ats.streamlit.app" target="_blank" rel="noopener noreferrer" class="text-red-400 font-semibold underline decoration-red-400/50 hover:decoration-red-300">Streamlit Cloud</a> using <strong>Playwright Async API</strong> (headless Debian Chromium), a thread-safe <strong>SQLite3</strong> queue ledger (<code class="text-red-300">ats_queue.db</code>), and <strong>Groq Llama 3.3 70B</strong> for DOM-to-profile schema mapping.</li>
+              <li>Engineered a monolithic <code class="text-red-300">app.py</code> browser automation engine using <strong>Playwright Async API</strong> (headless Debian Chromium), a thread-safe <strong>SQLite3</strong> queue ledger (<code class="text-red-300">ats_queue.db</code>), and <strong>Groq Llama 3.3 70B</strong> for DOM-to-profile schema mapping.</li>
               <li>Solved real-world ATS edge cases on Lever, Greenhouse, and Ashby—including <code class="text-red-300">asyncio.sleep(6.0)</code> resume-parser lock avoidance, JS <code class="text-red-300">page.evaluate</code> label sweeps ignoring <code class="text-red-300">aria-hidden</code> IDs, and forced <code class="text-red-300">.click()</code> + <code class="text-red-300">input/change</code> event dispatching for custom toggles.</li>
-              <li>Built a <strong>Human-in-the-Loop Manual Bridge UI</strong> that routes <code class="text-red-300">NEEDS_HUMAN</code> essays and custom prompts into dynamic Streamlit widgets, saves answers to SQLite, and pauses before submission; source on <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer" class="text-rose-300 font-semibold underline decoration-rose-300/50 hover:decoration-rose-200">GitHub</a>.</li>
+              <li>Built a <strong>Human-in-the-Loop Manual Bridge UI</strong> that routes <code class="text-red-300">NEEDS_HUMAN</code> essays and custom prompts into dynamic Streamlit widgets, saves answers to SQLite, and pauses before submission.</li>
             </ul>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Playwright Async</span>
@@ -431,18 +431,9 @@
             </div>
           </div>
           <div class="pt-4 border-t border-neutral-800/80 flex flex-wrap items-center gap-2.5">
-            <a href="https://jjhanflink-ats.streamlit.app" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-[#CC0000] text-white px-3.5 py-2 rounded-lg hover:bg-red-500 transition">
-              Live Streamlit App ↗
-            </a>
-            <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold bg-neutral-800 text-neutral-200 border border-neutral-700 px-3.5 py-2 rounded-lg hover:border-red-500/50 transition">
-              GitHub Repo ↗
-            </a>
-            <a href="https://github.com/jjhanflink/Applicant-Tracking-System-Playwright-Workflow#readme" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-400 hover:text-red-300 px-2.5 py-2 transition">
-              Docs / README ➔
-            </a>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-300 bg-neutral-800/80 border border-neutral-700 px-3.5 py-2 rounded-lg">
+              Private Repository — Available on Request
+            </span>
           </div>
         </article>
 
