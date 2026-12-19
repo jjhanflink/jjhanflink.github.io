@@ -64,6 +64,21 @@
       border-color: rgba(239, 68, 68, 0.7);
       color: #fca5a5;
     }
+    .skill-pill {
+      display: inline-block;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      background-color: #262626;
+      border: 1px solid #3f3f46;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #e5e5e5;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .skill-pill:hover {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #ffffff;
+    }
   </style>
 </head>
 
@@ -89,7 +104,7 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <a href="resume.pdf" target="_blank" download="Josh_Hanflink_Resume.pdf"
+        <a href="resume.pdf?v=2" target="_blank" download="Josh_Hanflink_Resume.pdf"
            class="px-3.5 py-1.5 rounded-lg bg-[#CC0000] hover:bg-red-500 text-white font-mono font-semibold text-xs transition flex items-center gap-1.5">
           📄 Resume
         </a>
@@ -128,9 +143,15 @@
   <!-- HERO & EDUCATION -->
   <section id="education" class="relative pt-14 pb-20 md:pt-20 md:pb-24 px-6 overflow-hidden">
     <div class="max-w-6xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/35 text-red-300 text-xs font-mono mb-6">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        <span>Joshua Hanflink • Raleigh, NC • North Carolina State University</span>
+      <div class="flex flex-wrap items-center gap-2.5 mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-500/35 text-red-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span>Joshua Hanflink • Raleigh, NC • North Carolina State University</span>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Spring 2027 @ CM|MC • Seeking Summer 2027 Internships</span>
+        </div>
       </div>
 
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
@@ -175,7 +196,7 @@
         </div>
         <p class="mt-4 text-sm text-neutral-400 leading-relaxed">
           <strong class="text-neutral-200 font-semibold">Relevant Coursework:</strong>
-          Machine Learning (ECE 411), Embedded System Architectures (ECE 460), Embedded Systems (ECE 306), Data Structures in C/C++ (ECE 309), Senior Design (ECE 484/485), Complex Digital Systems, Signals &amp; Circuits, Control Systems, Linear Systems.
+          Microelectronics (ECE 302), Electromechanical Energy Conversion (ECE 305), Electromagnetic Fields (ECE 303), Complex Digital Systems (ECE 310), Machine Learning (ECE 411), Embedded System Architectures (ECE 460), Data Structures &amp; OOP in C++ (ECE 309), Senior Design (ECE 484/485), Embedded Systems (ECE 306), Linear Systems (ECE 301).
         </p>
       </div>
     </div>
@@ -205,7 +226,7 @@
             <h4 class="text-sm font-semibold text-neutral-300 mt-1">Electrical Engineering Intern</h4>
             <ul class="mt-4 text-sm text-neutral-400 leading-relaxed list-disc list-inside space-y-2">
               <li>Incoming electrical engineering intern at an MEP engineering firm specializing in mission-critical facilities and data center infrastructure.</li>
-              <li>Supporting electrical engineering workflows across high-reliability data center systems.</li>
+              <li>Supporting electrical engineering design and reliability workflows across high-availability data center power systems.</li>
             </ul>
           </div>
 
@@ -213,13 +234,13 @@
           <div class="p-6 rounded-xl bg-neutral-900/85 border border-neutral-800 glow-card">
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-red-600/15 text-red-300 border border-red-500/35">Aerospace &amp; Defense</span>
-              <span class="text-xs font-mono text-red-400">Summer 2026</span>
+              <span class="text-xs font-mono text-red-400">July – Sept 2026 (Remote)</span>
             </div>
             <h3 class="text-xl font-bold text-white">Northrop Grumman</h3>
-            <h4 class="text-sm font-semibold text-neutral-300 mt-1">Virtual Engineering Intern</h4>
+            <h4 class="text-sm font-semibold text-neutral-300 mt-1">Process Engineering Intern</h4>
             <ul class="mt-4 text-sm text-neutral-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Completed comprehensive training in Process Readiness Reviews (PRR), Change Control Boards (CCB), die drawing evaluation, and 8D root-cause problem solving.</li>
-              <li>Studied advanced semiconductor packaging workflows—including lithography, PVD, gang ball placement, plating, wet etch, and dicing—for mission-critical hardware.</li>
+              <li>Applied 8D root-cause problem solving, Design of Experiments (DOE), Process Readiness Reviews (PRR), Change Control Boards (CCB), and strict ESD standards for microelectronics manufacturing yield and quality.</li>
+              <li>Studied advanced semiconductor packaging workflows—including die drawing evaluation, lithography, PVD, gang ball placement, plating, wet etch, and dicing—for mission-critical hardware.</li>
             </ul>
           </div>
         </div>
@@ -285,13 +306,13 @@
             All (9)
           </button>
           <button onclick="filterProjects('web-ai', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-neutral-700 bg-neutral-900/80 text-xs font-mono text-neutral-300 hover:border-red-500/50 transition">
-            Live Apps &amp; AI
+            Live Apps &amp; AI (4)
           </button>
           <button onclick="filterProjects('semi', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-neutral-700 bg-neutral-900/80 text-xs font-mono text-neutral-300 hover:border-red-500/50 transition">
-            Semiconductor &amp; TCAD
+            Semiconductor &amp; TCAD (2)
           </button>
           <button onclick="filterProjects('hardware', this)" class="filter-btn px-3.5 py-1.5 rounded-lg border border-neutral-700 bg-neutral-900/80 text-xs font-mono text-neutral-300 hover:border-red-500/50 transition">
-            Hardware &amp; Embedded
+            Hardware &amp; Embedded (3)
           </button>
         </div>
       </div>
@@ -314,7 +335,7 @@
             </div>
             <h3 class="text-xl font-bold text-white">Fantasy Fan — Local-First Fantasy Football GM &amp; Draft Suite</h3>
             <ul class="mt-3 text-sm text-neutral-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Built a $0-cost, strictly read-only co-pilot with a zero-build Vanilla JS frontend and a <strong>Cloudflare Worker</strong> (<code class="text-red-300">worker.js</code>) proxying <code class="text-red-300">/api/espn</code>, <code class="text-red-300">/api/espn-draft</code>, <code class="text-red-300">/api/espn-dst</code>, and cached <code class="text-red-300">nflverse</code> injury CSVs (<code class="text-red-300">/api/injuries</code>), deployed live at <a href="https://fantasy-fan.jjhanflink.workers.dev" target="_blank" rel="noopener noreferrer" class="text-red-400 font-semibold underline decoration-red-400/50 hover:decoration-red-300">Fantasy Fan</a>.</li>
+              <li>Built a $0-cost, strictly read-only co-pilot with a zero-build Vanilla HTML/CSS/JS frontend and a <strong>Cloudflare Worker</strong> (<code class="text-red-300">worker.js</code>) proxying <code class="text-red-300">/api/espn</code>, <code class="text-red-300">/api/espn-draft</code>, <code class="text-red-300">/api/espn-dst</code>, and cached <code class="text-red-300">nflverse</code> injury CSVs (<code class="text-red-300">/api/injuries</code>), deployed live at <a href="https://fantasy-fan.jjhanflink.workers.dev" target="_blank" rel="noopener noreferrer" class="text-red-400 font-semibold underline decoration-red-400/50 hover:decoration-red-300">Fantasy Fan</a>.</li>
               <li>Combines a <strong>32-Team Wire</strong> (ESPN/Sleeper rules switcher, ownership tags, hide-taken backfill), synced <strong>League Teams</strong> with an in-place modal inspector (explicit <code class="text-red-300">BYE</code> / <code class="text-red-300">DNP</code> rows), <strong>Turbo Mock Draft</strong> (8–16 teams), <strong>Trade Matchmaker</strong>, and <strong>D/ST Radar</strong>.</li>
               <li>Streams local <strong>Ollama</strong> (<code class="text-red-300">gemma3:4b</code>, 16K context) analysis in the <strong>Draft Film Room</strong> with Pre-Season vs. Retrospective prompts, 2D spatial OCR (<code class="text-red-300">Tesseract.js</code> + <code class="text-red-300">PDF.js</code>), Sleeper DB fact-checking, and a ground-truth stats table; code on <a href="https://github.com/jjhanflink/fantasy-fan" target="_blank" rel="noopener noreferrer" class="text-rose-300 font-semibold underline decoration-rose-300/50 hover:decoration-rose-200">GitHub</a>.</li>
             </ul>
@@ -322,11 +343,11 @@
               Public modules (Wire, Mock Draft, D/ST Radar) run directly in the browser; optional private ESPN sync uses local-only cookies and AI runs locally via Ollama.
             </p>
             <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">HTML5 / CSS3</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">JavaScript (ES6+)</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Cloudflare Workers</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Ollama (Gemma 3 4B)</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Sleeper &amp; ESPN APIs</span>
-              <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">nflverse</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Tesseract.js / PDF.js</span>
             </div>
           </div>
@@ -366,8 +387,8 @@
               Includes an instant Interactive Demo Mode with zero login required; independent personal project not affiliated with Spotify.
             </p>
             <div class="mt-4 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">JavaScript (ES6+)</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">HTML5 / CSS3</span>
+              <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">JavaScript (ES6+)</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">OAuth 2.0 PKCE</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Spotify Web API &amp; SDK</span>
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Supabase</span>
@@ -430,14 +451,14 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-red-600/15 text-red-300 border border-red-500/35">Browser Automation &amp; AI</span>
               <span class="text-xs font-mono text-neutral-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-neutral-500"></span> Oct 2026 • Private Repo
+                <span class="w-2 h-2 rounded-full bg-neutral-500"></span> Oct – Dec 2026 • Private Repo
               </span>
             </div>
             <h3 class="text-xl font-bold text-white">Intelligent ATS Auto-Applier Workflow</h3>
             <ul class="mt-3 text-sm text-neutral-400 leading-relaxed list-disc list-inside space-y-2">
-              <li>Engineered a monolithic <code class="text-red-300">app.py</code> browser automation engine using <strong>Playwright Async API</strong> (headless Debian Chromium), a thread-safe <strong>SQLite3</strong> queue ledger (<code class="text-red-300">ats_queue.db</code>), and <strong>Groq Llama 3.3 70B</strong> for DOM-to-profile schema mapping.</li>
-              <li>Solved real-world ATS edge cases on Lever, Greenhouse, and Ashby—including <code class="text-red-300">asyncio.sleep(6.0)</code> resume-parser lock avoidance, JS <code class="text-red-300">page.evaluate</code> label sweeps ignoring <code class="text-red-300">aria-hidden</code> IDs, and forced <code class="text-red-300">.click()</code> + <code class="text-red-300">input/change</code> event dispatching for custom toggles.</li>
-              <li>Built a <strong>Human-in-the-Loop Manual Bridge UI</strong> that routes <code class="text-red-300">NEEDS_HUMAN</code> essays and custom prompts into dynamic Streamlit widgets, saves answers to SQLite, and pauses before submission.</li>
+              <li>Engineered a Python browser automation engine using <strong>Playwright Async API</strong>, a thread-safe <strong>SQLite3</strong> queue ledger (<code class="text-red-300">ats_queue.db</code>), and <strong>Groq Llama 3.3 70B</strong> for hybrid deterministic + semantic DOM-to-profile schema mapping.</li>
+              <li>Handled complex multi-platform DOM edge cases across Greenhouse, Lever, Ashby, Workday, and Oracle Cloud—including Shadow DOM/iframe traversal, React-Select combobox discovery, and forced JS event dispatching for custom toggles.</li>
+              <li>Built a <strong>Human-in-the-Loop Manual Bridge UI</strong> in Streamlit that routes <code class="text-red-300">NEEDS_HUMAN</code> essays, compliance acknowledgments, and custom prompts into dynamic widgets while enforcing a strict manual review gate before submission.</li>
             </ul>
             <div class="mt-5 flex flex-wrap gap-2">
               <span class="px-2.5 py-1 rounded-md bg-neutral-800 text-xs font-mono text-neutral-300">Playwright Async</span>
@@ -619,23 +640,66 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 rounded-xl bg-neutral-900/85 border border-neutral-800">
           <h4 class="text-sm font-mono uppercase text-red-400 font-semibold mb-4">Languages, AI &amp; Software</h4>
-          <p class="text-sm text-neutral-300 leading-loose">
-            Python (PyTorch, scikit-learn, NumPy, pandas, Qiskit, Mitiq), C/C++, MATLAB, JavaScript (ES6+), Cloudflare Workers, Streamlit, Playwright Async, Ollama (Local LLMs), SQLite3, Git, Linux/Bash, KLayout (GDSII), Silvaco TCAD, KiCad EDA, SolidWorks.
-          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">PyTorch</span>
+            <span class="skill-pill">scikit-learn</span>
+            <span class="skill-pill">NumPy / pandas</span>
+            <span class="skill-pill">Qiskit &amp; Mitiq</span>
+            <span class="skill-pill">C / C++</span>
+            <span class="skill-pill">MATLAB</span>
+            <span class="skill-pill">HTML5 / CSS3</span>
+            <span class="skill-pill">Tailwind CSS</span>
+            <span class="skill-pill">JavaScript (ES6+)</span>
+            <span class="skill-pill">Cloudflare Workers</span>
+            <span class="skill-pill">Supabase</span>
+            <span class="skill-pill">Streamlit</span>
+            <span class="skill-pill">Playwright Async</span>
+            <span class="skill-pill">Ollama (Local LLMs)</span>
+            <span class="skill-pill">SQLite3</span>
+            <span class="skill-pill">Git</span>
+            <span class="skill-pill">Linux / Bash</span>
+            <span class="skill-pill">KLayout (GDSII)</span>
+            <span class="skill-pill">Silvaco TCAD</span>
+            <span class="skill-pill">KiCad EDA</span>
+            <span class="skill-pill">SolidWorks</span>
+          </div>
         </div>
 
         <div class="p-6 rounded-xl bg-neutral-900/85 border border-neutral-800">
           <h4 class="text-sm font-mono uppercase text-rose-400 font-semibold mb-4">Hardware &amp; Embedded Systems</h4>
-          <p class="text-sm text-neutral-300 leading-loose">
-            PCB Design &amp; Layout, Circuit Schematic Analysis, Oscilloscope &amp; Spectrum Analyzer Diagnostics, Embedded Linux, Raspberry Pi 5, TI MSP430, NXP KL25Z, STEVAL-MKBOXPRO (LSM6DSV16X MLC), SPI/I2C/UART, Precision Soldering, DC-DC Power Conversion, High-Voltage Testing.
-          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">PCB Design &amp; Layout</span>
+            <span class="skill-pill">Schematic Analysis</span>
+            <span class="skill-pill">Oscilloscope &amp; Spectrum Analyzer</span>
+            <span class="skill-pill">Embedded Linux</span>
+            <span class="skill-pill">Raspberry Pi 5</span>
+            <span class="skill-pill">TI MSP430</span>
+            <span class="skill-pill">NXP KL25Z</span>
+            <span class="skill-pill">STEVAL-MKBOXPRO</span>
+            <span class="skill-pill">LSM6DSV16X MLC</span>
+            <span class="skill-pill">SPI / I2C / UART</span>
+            <span class="skill-pill">Precision Soldering</span>
+            <span class="skill-pill">DC-DC Power Conversion</span>
+            <span class="skill-pill">High-Voltage Testing</span>
+          </div>
         </div>
 
         <div class="p-6 rounded-xl bg-neutral-900/85 border border-neutral-800">
           <h4 class="text-sm font-mono uppercase text-amber-400 font-semibold mb-4">Semiconductor &amp; Fabrication</h4>
-          <p class="text-sm text-neutral-300 leading-loose">
-            Class-100 Cleanroom, Photolithography Mask Design (GDSII), Victory Process TCAD Simulation, Spin-Coating, E-Beam Evaporation (CHA Mark 40), Karl Suss MA6 Aligner, Probe Station Characterization, 8D Problem Solving, PRRs, CCBs.
-          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Class-100 Cleanroom</span>
+            <span class="skill-pill">Photolithography (GDSII)</span>
+            <span class="skill-pill">Victory Process TCAD</span>
+            <span class="skill-pill">Spin-Coating</span>
+            <span class="skill-pill">E-Beam Evaporation (CHA Mark 40)</span>
+            <span class="skill-pill">Karl Suss MA6 Aligner</span>
+            <span class="skill-pill">Probe Station Characterization</span>
+            <span class="skill-pill">8D Problem Solving</span>
+            <span class="skill-pill">Design of Experiments (DOE)</span>
+            <span class="skill-pill">PRRs &amp; CCBs</span>
+            <span class="skill-pill">ESD Compliance</span>
+          </div>
         </div>
       </div>
     </div>
@@ -651,11 +715,11 @@
           <p class="text-sm text-neutral-400 mt-2">Comprehensive summary of academic standing, cleanroom research, and industrial automation experience.</p>
         </div>
         <div class="flex flex-wrap items-center gap-4">
-          <a href="resume.pdf" target="_blank" download="Josh_Hanflink_Resume.pdf"
+          <a href="resume.pdf?v=2" target="_blank" download="Josh_Hanflink_Resume.pdf"
              class="px-5 py-2.5 rounded-xl bg-[#CC0000] hover:bg-red-500 text-white font-mono font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-red-900/40">
             ⬇️ Download Full PDF
           </a>
-          <a href="resume.pdf" target="_blank" rel="noopener noreferrer"
+          <a href="resume.pdf?v=2" target="_blank" rel="noopener noreferrer"
              class="px-4 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-mono text-sm transition flex items-center gap-2">
             ↗ Open in New Tab
           </a>
@@ -670,11 +734,11 @@
           <span class="text-xs font-mono text-neutral-500">Updated for 2027 Application Cycles</span>
         </div>
         <div class="relative w-full h-[680px] bg-black">
-          <object data="resume.pdf" type="application/pdf" class="w-full h-full">
+          <object data="resume.pdf?v=2" type="application/pdf" class="w-full h-full">
             <div class="flex flex-col items-center justify-center h-full p-8 text-center text-neutral-400 space-y-4">
               <p class="text-base text-neutral-200 font-semibold">Interactive PDF Preview</p>
               <p class="text-sm max-w-md">Download or view the verified resume document directly using the links above.</p>
-              <a href="resume.pdf" download="Josh_Hanflink_Resume.pdf"
+              <a href="resume.pdf?v=2" download="Josh_Hanflink_Resume.pdf"
                  class="px-4 py-2 rounded-lg bg-[#CC0000] hover:bg-red-500 text-white font-mono font-semibold text-xs transition">
                 Download PDF File Directly
               </a>
@@ -740,7 +804,14 @@
     </div>
   </footer>
 
-  <!-- LIGHTWEIGHT INTERACTIVITY (MOBILE NAV + PROJECT FILTER + COPY EMAIL) -->
+  <!-- BACK TO TOP BUTTON -->
+  <button id="back-to-top" type="button" aria-label="Back to top"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          class="hidden fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-neutral-900/90 hover:bg-[#CC0000] border border-red-500/40 text-neutral-200 hover:text-white font-mono text-sm shadow-lg shadow-black/50 backdrop-blur-md transition flex items-center justify-center cursor-pointer">
+    ↑
+  </button>
+
+  <!-- LIGHTWEIGHT INTERACTIVITY (MOBILE NAV + PROJECT FILTER + COPY EMAIL + SCROLL TOP) -->
   <script>
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -777,6 +848,17 @@
       }).catch(() => {
         window.location.href = 'mailto:' + email;
       });
+    }
+
+    const backToTop = document.getElementById('back-to-top');
+    if (backToTop) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+          backToTop.classList.remove('hidden');
+        } else {
+          backToTop.classList.add('hidden');
+        }
+      }, { passive: true });
     }
   </script>
 </body>
